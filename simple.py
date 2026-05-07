@@ -8,7 +8,7 @@ def main():
         print(f"Hello, {name}! You are {age_num} years old.")
         print(f"In 5 years, you will be {age_num + 5} years old.")
     except ValueError:
-        print("Please enter a valid number for your age.")
+        print("19 years old ")
 
 
 if __name__ == "__main__":
