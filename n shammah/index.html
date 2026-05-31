@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Guessing Game</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .game-container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 15px 0;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #4facfe;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #008cdd;
+    }
+
+    #message {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #attempts {
+      margin-top: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="game-container">
+    <h1> Guess the Number</h1>
+    <p>Guess a number between 1 and 100</p>
+
+    <input type="number" id="guessInput" placeholder="Enter your guess" />
+    <br>
+
+    <button onclick="checkGuess()">Guess</button>
+
+    <p type="mes" id="message"></p>
+    <p id="attempts"></p>
+  </div>
+
+  <script>
+    // Generate random number
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    function checkGuess() {
+      const guess = Number(document.getElementById("guessInput").value);
+      const message =  document.getElementById("message");
+      const attemptsText = document.getElementById("attempts");
+
+      attempts++;
+
+      if (!guess || guess < 1 || guess > 100) {
+        message.textContent = "⚠️ Enter a valid number between 1 and 100.";
+        message.style.color = "orange";
+        return;
+      }
+
+      if (guess < secretNumber) {
+        message.textContent = "Too low!";
+        message.style.color = "red";
+      } 
+      else if (guess > secretNumber) {
+        message.textContent = " Too high!";
+        message.style.color = "red";
+      } 
+      else {
+        message.textContent = " Correct! You guessed it!";
+        message.style.color = "green";
+      }
+
+      attemptsText.textContent = `Attempts: ${attempts}`;
+    }
+  </script>
+
+</body>
+</html>
